@@ -30,7 +30,7 @@
     window.CODEVALE_ZOOM = z;
     d.style.setProperty('--z', z);
     d.classList.toggle('compacto', w > 900 && h / z <= 820);
-    d.classList.toggle('curto', w > 900 && h / z <= 680);
+    d.classList.toggle('curto', w > 900 && h / z <= 720);
     d.classList.toggle('baixo', w > 900 && h / z <= 600);
   }
   ajustar();
@@ -103,9 +103,13 @@
 </div>
 </section>
 <section class="tab" id="historia" data-title="Nossa história | CODEVALE" aria-label="Nossa história" hidden>
-<div class="container history">
+<div class="container">
+  <div class="hist-switch" role="group" aria-label="Escolher conteúdo">
+    <button type="button" data-hist="historia" aria-pressed="true">Nossa história</button>
+    <button type="button" data-hist="missao" aria-pressed="false">Missão e valores</button>
+  </div>
+  <div class="history" data-hist-painel="historia">
   <div class="history-text">
-    <span class="eyebrow">História</span>
     <h1>Nossa <span class="hl">história</span></h1>
     <div class="history-body">
       <p>A Cooperativa de Desenvolvimento do Vale do Araguaia (CODEVALE) nasceu da iniciativa de um grupo de produtores vizinhos. Eles tinham em comum a vontade de desenvolver a região onde ficam suas propriedades rurais.</p>
@@ -130,6 +134,29 @@
       <img data-media-item="foto" src="img/historia-cooperados.jpg" alt="Cooperados da CODEVALE reunidos em uma sala de reunião" width="1400" height="1050" loading="lazy" hidden>
     </div>
     <p class="media-caption">Reunião com cooperados</p>
+  </div>
+  </div>
+  <div class="missao" data-hist-painel="missao" hidden>
+    <h1>Missão, visão e <span class="hl">valores</span></h1>
+    <div class="missao-topo">
+      <div class="missao-card">
+        <h2>Missão</h2>
+        <p>Promover o desenvolvimento integrado do Vale do Araguaia goiano, apoiando pecuaristas e agricultores cooperados e fortalecendo toda a cadeia produtiva da região — tecnologia agrícola, infraestrutura, logística, energia e industrialização —, com integridade e gestão democrática.</p>
+      </div>
+      <div class="missao-card">
+        <h2>Visão</h2>
+        <p>Ser referência no desenvolvimento do Vale do Araguaia goiano, reconhecida pela solidez, pela credibilidade e pela contribuição concreta à melhoria das condições produtivas, econômicas e sociais da região.</p>
+      </div>
+    </div>
+    <h2 class="valores-titulo">Valores</h2>
+    <ul class="valores">
+      <li><strong>Integridade e idoneidade</strong><span>Agimos com ética e transparência em todas as relações, preservando e fortalecendo o nome da cooperativa.</span></li>
+      <li><strong>Gestão democrática</strong><span>As decisões refletem o interesse coletivo dos cooperados, com participação, prestação de contas e respeito às instâncias estatutárias.</span></li>
+      <li><strong>Solidez</strong><span>Administramos com responsabilidade financeira, prudência e visão de longo prazo.</span></li>
+      <li><strong>Compromisso com o cooperado</strong><span>Existimos para gerar valor real a pecuaristas e agricultores associados.</span></li>
+      <li><strong>Desenvolvimento regional</strong><span>Atuamos além da porteira — infraestrutura, logística, energia e indústria — para melhorar as condições de vida e produção no Vale.</span></li>
+      <li><strong>Inovação</strong><span>Buscamos tecnologia, conhecimento e cultivares adaptados à realidade da região.</span></li>
+    </ul>
   </div>
 </div>
 </section>

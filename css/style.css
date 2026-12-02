@@ -145,10 +145,10 @@ h2 { font-weight: 800; font-stretch: 115%; font-size: 1.3rem; line-height: 1.2; 
 .history-body p { color: var(--muted); font-size: .95rem; line-height: 1.55; max-width: 640px; }
 .history-body p + p { margin-top: .6em; }
 .history-media .founded { margin: 0 0 16px; width: 100%; }
-.history-media { width: min(540px, calc(var(--vw) * .42), max(380px, calc((var(--vh) - var(--chrome) - var(--pad-min) - var(--pad-bot) - 240px) * 16 / 9))); min-width: 0; justify-self: end; }
-.media-switch { display: inline-flex; gap: 4px; background: var(--sand); padding: 4px; border-radius: 999px; margin-bottom: 10px; }
-.media-switch button { font: 700 .85rem var(--font); color: var(--ink); background: transparent; border: 0; padding: 6px 16px; border-radius: 999px; cursor: pointer; }
-.media-switch button[aria-pressed="true"] { background: var(--green); color: var(--bg); }
+.history-media { width: min(540px, calc(var(--vw) * .42), max(380px, calc((var(--vh) - var(--chrome) - var(--pad-min) - var(--pad-bot) - 285px) * 16 / 9))); min-width: 0; justify-self: end; }
+.media-switch, .hist-switch { display: inline-flex; gap: 4px; background: var(--sand); padding: 4px; border-radius: 999px; margin-bottom: 10px; }
+.media-switch button, .hist-switch button { font: 700 .85rem var(--font); color: var(--ink); background: transparent; border: 0; padding: 6px 16px; border-radius: 999px; cursor: pointer; }
+.media-switch button[aria-pressed="true"], .hist-switch button[aria-pressed="true"] { background: var(--green); color: var(--bg); }
 .media-box { aspect-ratio: 16 / 9; width: 100%; border-radius: var(--radius); overflow: hidden; background: var(--green); }
 .media-box video, .media-box img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .media-box img { object-position: center 40%; }
@@ -325,7 +325,7 @@ html.baixo .parceiro img { max-height: 26px; }
   .lead, html.compacto .lead { font-size: .95rem; }
   .actions, html.compacto .actions { margin-top: 14px; }
   .home h1, html.compacto .home h1 { font-size: clamp(1.6rem, calc(var(--vw) * .034), 2.4rem); }
-  .history-media { width: min(540px, calc(var(--vw) * .40), max(380px, calc((var(--vh) - var(--chrome) - var(--pad-min) - var(--pad-bot) - 240px) * 16 / 9))); }
+  .history-media { width: min(540px, calc(var(--vw) * .40), max(380px, calc((var(--vh) - var(--chrome) - var(--pad-min) - var(--pad-bot) - 285px) * 16 / 9))); }
 }
 html.compacto .contact .lead { font-size: .95rem; }
 
@@ -345,7 +345,7 @@ html.compacto .conselho li { padding: 7px 0; }
 html.baixo .conselho li { padding: 4px 0; }
 @media (max-width: 900px) { .conselhos { grid-template-columns: 1fr; } }
 @media (min-width: 901px) {
-  body:has(#conselho:not([hidden])) { --pad-top: clamp(var(--pad-min), calc((var(--vh) - var(--chrome)) * .1), 72px); }
+  body:has(#conselho:not([hidden])), body:has(#historia:not([hidden])) { --pad-top: clamp(var(--pad-min), calc((var(--vh) - var(--chrome)) * .1), 72px); }
 }
 
 /* Cartão de aviso */
@@ -379,3 +379,38 @@ html.baixo .conselho li { padding: 4px 0; }
   .aviso-fechar { display: none; }
   .aviso-x { top: 6px; right: 6px; width: 30px; height: 30px; font-size: 1.2rem; background: var(--sand); }
 }
+
+/* Missão e valores (aba História) */
+.hist-switch { margin-bottom: 14px; }
+.history[hidden], .missao[hidden] { display: none; }
+.missao-topo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.missao-card { background: var(--sand); border-radius: var(--radius); border-left: 5px solid var(--gold); padding: 16px 20px; }
+.missao-card h2, .valores-titulo { font-size: 1rem; color: var(--green); margin-bottom: 6px; }
+.missao-card p { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.valores-titulo { margin: 18px 0 8px; }
+.valores { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 16px; }
+.valores li { border-top: 3px solid var(--gold); padding-top: 8px; }
+.valores strong { display: block; font-weight: 800; font-size: .95rem; }
+.valores span { display: block; color: var(--muted); font-size: .86rem; line-height: 1.45; }
+html.compacto .hist-switch { margin-bottom: 8px; }
+html.compacto .missao-card { padding: 12px 16px; }
+html.compacto .missao-card p { font-size: .86rem; line-height: 1.45; }
+html.compacto .valores-titulo { margin: 12px 0 6px; }
+html.compacto .valores span { font-size: .82rem; line-height: 1.4; }
+html.curto .hist-switch button { padding: 4px 14px; }
+html.curto .missao-card p, html.curto .valores span { font-size: .8rem; line-height: 1.38; }
+html.curto .valores { gap: 6px 14px; }
+html.curto .valores li { padding-top: 5px; }
+@media (max-width: 900px) {
+  .missao-topo, .valores { grid-template-columns: 1fr; }
+}
+html.baixo #historia h1 { font-size: 1.6rem; margin-bottom: 6px; }
+html.baixo .missao-card { padding: 8px 14px; }
+html.baixo .missao-card h2 { margin-bottom: 2px; }
+html.baixo .valores-titulo { margin: 8px 0 4px; }
+html.baixo .valores { gap: 4px 14px; }
+html.baixo .valores li { border-top-width: 2px; padding-top: 3px; }
+html.baixo .valores span { font-size: .78rem; line-height: 1.32; }
+html.baixo .history-media { width: 340px; }
+html.baixo .history-media .founded { margin-bottom: 6px; }
+html.baixo .media-caption { display: none; }

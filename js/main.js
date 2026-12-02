@@ -104,6 +104,21 @@
       if (cap) cap.textContent = which === 'foto' ? 'Cooperados reunidos' : 'Reunião com cooperados';
     });
   }
+  // história: nossa história / missão e valores
+  var histSwitch = document.querySelector('.hist-switch');
+  if (histSwitch) {
+    histSwitch.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      var which = b.getAttribute('data-hist');
+      histSwitch.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('[data-hist-painel]').forEach(function (el) {
+        el.hidden = el.getAttribute('data-hist-painel') !== which;
+      });
+      if (which !== 'historia') document.querySelectorAll('#historia video').forEach(function (v) { v.pause(); });
+      window.dispatchEvent(new Event('resize'));
+    });
+  }
   window.addEventListener('hashchange', function () {
     document.querySelectorAll('video').forEach(function (v) { v.pause(); });
   });
