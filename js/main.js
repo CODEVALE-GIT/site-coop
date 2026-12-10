@@ -317,7 +317,8 @@
       var total = partes.reduce(function (t, p) { return t + p.offsetHeight; }, 0);
       b.style.setProperty('--chrome', total + 'px');
       b.style.removeProperty('--pad-top');
-      if (window.innerWidth > 900 && main) {
+      var rola = document.querySelector('#historia:not([hidden]) [data-hist-painel="presidente"]:not([hidden])');
+      if (window.innerWidth > 900 && main && !rola) {
         var z = window.CODEVALE_ZOOM || 1;
         var sobra = (document.documentElement.scrollHeight - window.innerHeight) / z;
         if (sobra > 0) {
@@ -332,6 +333,20 @@
     window.addEventListener('load', medir);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
     setTimeout(medir, 3000);
+  })();
+
+  // mural da página inicial: evento sai no dia seguinte ao marcado em data-ate
+  (function () {
+    var mural = document.querySelector('.mural');
+    if (!mural) return;
+    var hoje = new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 10);
+    var notas = mural.querySelectorAll('.nota[data-ate]');
+    var ficam = 0;
+    notas.forEach(function (n) { if (n.getAttribute('data-ate') < hoje) n.remove(); else ficam++; });
+    var obs = mural.querySelector('.mural-obs');
+    if (obs && !mural.querySelector('.nota[data-ate="2026-12-17"]')) obs.remove();
+    if (!ficam) mural.hidden = true;
+    else mural.classList.toggle('so-um', ficam === 1);
   })();
 
   // cartão de aviso (planilha do Google, via /api/avisos)
